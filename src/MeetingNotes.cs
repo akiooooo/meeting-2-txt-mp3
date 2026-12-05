@@ -239,7 +239,7 @@ namespace Meeting2Text
             var result = new List<Decision>();
             foreach (string line in lines)
             {
-                if (Regex.IsMatch(line, @"\b(отменяем|отменили|передумали|отзываем|пересмотрели)\b", RegexOptions.IgnoreCase))
+                if (!line.Contains("?") && Regex.IsMatch(line, @"\b(отменяем|отменили|передумали|отзываем|пересмотрели)\b", RegexOptions.IgnoreCase))
                     result.Clear();
                 if (line.Contains("?") || !Regex.IsMatch(line,
                     @"^(?:[\p{L} .-]{1,48}:\s*)?(?:мы\s+)?(?:договорились|решили|утвердили|согласовали|согласовано|we agreed|we decided)\s+(?!ли\b)",
